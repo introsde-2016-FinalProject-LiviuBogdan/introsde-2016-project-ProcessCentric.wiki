@@ -116,4 +116,40 @@ _Response body:_
 }
 ```
 
+**PUT /profile/{id}**
+ 
+_Description: updates person specified information (cannot change healthprofile) _
+
+_Request body ({id} = 5):_
+```
+{ 
+    "firstname": "John",
+    "email": "john.hendrix@gmail.com",
+    "username": "john.hendrix"
+}
+```
+
+_Response body:_
+```
+{ 
+    "personId": 5,
+    "firstname": "John Jr.",
+    "lastname": "Hendrix",
+    "birthdate": -788922000000,
+    "email": "john.hendrix@gmail.com",
+    "username": "john.hendrix",
+    "currentHealth": { 
+       "measure": [{
+          "mid": 1185,
+          "measureValue": "1.80",
+          "dateRegistered": 1480374000000,
+          "measureDefinition": {
+            "measureType": "height",
+            "measureValueType": "double"
+           }
+        }]
+    }
+}
+```
+
 
