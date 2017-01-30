@@ -42,14 +42,62 @@ _Response body:_
 }]
 ```
 
+**POST /profile**
+ 
+_Description: saves the Person input in the database and returns it (includes healthprofile)  _
+
+_Request body:_
+```
+{ 
+    "firstname": "Jimmy Jr.",
+    "lastname": "Hendrix",
+    "birthdate": -788922000000,
+    "email": "j.hendrix@gmail.com",
+    "username": "j.hendrix",
+    "currentHealth": { 
+       "measure": [{
+          "measureValue": "1.80",
+          "dateRegistered": 1480374000000,
+          "measureDefinition": {
+            "measureType": "height",
+            "measureValueType": "double"
+           }
+        }]
+    }
+}
+```
+_Response Body Example:_
+```
+{ 
+    "personId": 5,
+    "firstname": "Jimmy Jr.",
+    "lastname": "Hendrix",
+    "birthdate": -788922000000,
+    "email": "j.hendrix@gmail.com",
+    "username": "j.hendrix",
+    "currentHealth": { 
+       "measure": [{
+          "mid": 1185,
+          "measureValue": "1.80",
+          "dateRegistered": 1480374000000,
+          "measureDefinition": {
+            "measureType": "height",
+            "measureValueType": "double"
+           }
+        }]
+    }
+}
+```
+
 **GET /profile/{id}**
  
 _Description: returns a Person containing all profile information _
 
 _Response body:_
 ```
- { "personId": 4,
-    "firstname": "Jimmy",
+{ 
+    "personId": 5,
+    "firstname": "Jimmy Jr.",
     "lastname": "Hendrix",
     "birthdate": -788922000000,
     "email": "j.hendrix@gmail.com",
