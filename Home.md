@@ -203,6 +203,7 @@ _Response body:_
   }
 }
 ```
+
 **GET /profile/{id}/goals/{gid}**
  
 _Description: retrieve the Goal with gid = {gid} from person with id = {id} _
@@ -253,4 +254,69 @@ _Response body:_
      "measureValueType": "double"
    }
 }
+```
+
+**GET /profile/{id}/history/{measureType}**
+ 
+_Description: returns a List<HealthMeasureHistory> containing all the measures of person with id = {id} _
+
+_Response body for GET /profile/3/history/height:_
+```
+[
+  {
+    "mid": 204,
+    "measureValue": "1.7",
+    "dateRegistered": 1480460400000,
+    "measureDefinition": {
+      "measureType": "height",
+      "measureValueType": "double"
+    }
+  },
+  {
+    "mid": 1185,
+    "measureValue": "1.80",
+    "dateRegistered": 1480374000000,
+    "measureDefinition": {
+      "measureType": "height",
+      "measureValueType": "double"
+    }
+  }
+]
+```
+**POST /profile/{id}/history/{measureType}**
+ 
+_Description: creates a new measure for person with id ={id} in the database and returns Feedback containing message and picture link _
+
+_Request body:_
+```
+{
+    "measureValue": "75",
+    "measureDefinition": {
+      "measureType": "weight",
+      "measureValueType": "double"
+    }
+}
+```
+
+_Response body (if previous goal was set):_
+```
+{
+  "message": "You have completed your goal weight --> 75! \n Congratulations!",
+  "link": "https://pixabay.com/get/e83cb4062af01c2ad65a5854e24f4e91e67fe2c818b5194492f7c27ca3e4_640.jpg"
+}
+```
+**GET /measureTypes**
+ 
+_Description: returns List<String> of accepted measure types_
+
+_Response body:_```
+[
+  "weight",
+  "height",
+  "bloodpressure",
+  "heartrate",
+  "bmi",
+  "calories",
+  "sleep"
+]
 ```
