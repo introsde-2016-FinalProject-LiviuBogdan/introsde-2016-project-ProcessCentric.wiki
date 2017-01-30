@@ -152,4 +152,69 @@ _Response body:_
 }
 ```
 
+**GET /profile/{id}/goals**
+ 
+_Description: returns a List<Goal> containing all the Goals of person with id = {id} _
 
+_Response body:_
+```
+[
+  {
+    "gid": 154,
+    "value": "1500",
+    "measureDefinition": {
+      "measureType": "calories",
+      "measureValueType": "double"
+    }
+  },
+  {
+    "gid": 155,
+    "value": "8",
+    "measureDefinition": {
+      "measureType": "sleep",
+      "measureValueType": "double"
+    }
+  }
+]
+```
+**POST /profile/{id}/goals**
+ 
+_Description: creates a given Goal in the database and returns it _
+
+_Request body:_
+```
+{
+    "value": "75",
+    "measureDefinition": {
+      "measureType": "weight",
+      "measureValueType": "double"
+    }
+}
+```
+
+_Response body:_
+```
+{
+  "gid": 156,
+  "value": "75",
+  "measureDefinition": {
+    "measureType": "weight",
+    "measureValueType": "double"
+  }
+}
+```
+**POST /profile/{id}/goals/{gid}**
+ 
+_Description: retrieve the Goal with gid = {gid} from person with id = {id} _
+
+_Response body:_
+```
+{
+  "gid": 156,
+  "value": "75",
+  "measureDefinition": {
+    "measureType": "weight",
+    "measureValueType": "double"
+  }
+}
+```
