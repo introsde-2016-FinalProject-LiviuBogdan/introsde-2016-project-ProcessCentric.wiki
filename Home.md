@@ -203,7 +203,7 @@ _Response body:_
   }
 }
 ```
-**POST /profile/{id}/goals/{gid}**
+**GET /profile/{id}/goals/{gid}**
  
 _Description: retrieve the Goal with gid = {gid} from person with id = {id} _
 
@@ -216,5 +216,41 @@ _Response body:_
     "measureType": "weight",
     "measureValueType": "double"
   }
+}
+```
+
+**GET /profile/{id}/achievements**
+ 
+_Description: returns a List<Achievement> containing all the Achievements of person with id = {id} _
+
+_Response body:_
+```
+[
+  {
+    "achievementId": 1,
+    "value": "60",
+    "completed": 1480374000000,
+    "measureDefinition": {
+      "measureType": "weight",
+      "measureValueType": "double"
+    }
+  }
+]
+```
+
+**GET /profile/{id}/achievements/{idAchievement}**
+ 
+_Description: retrieve the Achievement with achievementId = {idAchievement} from person with id = {id} _
+
+_Response body:_
+```
+{
+   "achievementId": 1,
+   "value": "60",
+   "completed": 1480374000000,
+   "measureDefinition": {
+     "measureType": "weight",
+     "measureValueType": "double"
+   }
 }
 ```
