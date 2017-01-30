@@ -309,7 +309,8 @@ _Response body (if previous goal was set):_
  
 _Description: returns List<String> of accepted measure types_
 
-_Response body:_```
+_Response body:_
+```
 [
   "weight",
   "height",
